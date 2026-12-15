@@ -50,14 +50,10 @@
 		zingchart.exec(id, 'destroy')
 	})
 
-	// React to a data change
-	$: zingchart.exec(id, 'setdata', {data: data})
-
-	// React to a series change
-	$: zingchart.exec(id, 'setseriesdata', {
-		graphid: 0,
-		plotindex: 0,
-		data: series
+	// React to a data or series change. A non-empty series overrides
+	// any series in the data, as it does on the initial render.
+	$: zingchart.exec(id, 'setdata', {
+		data: series && series.length ? {...data, series} : data
 	})
 
 	// React to a width or height change
