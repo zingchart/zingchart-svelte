@@ -13,6 +13,8 @@ Quickly add charts to your Svelte application with our ZingChart component
 
 This guide assumes some basic working knowledge of Svelte.
 
+**Requirements:** Svelte 5 and Node 20+.
+
 
 ## 1. Install
 
@@ -80,7 +82,7 @@ Here's an example of using the `ZingChart` component in one of your Svelte compo
       { values: [4,5,3,4,5,3,5,4,11] }
     ]
   }
-<script>
+</script>
 
 <ZingChart data={config} />
 ```
@@ -185,7 +187,7 @@ new plot data to an existing chart:
 <script>
   import ZingChart from '@zingsoft/zingchart-svelte';
 
-  let chart     // chart reference
+  let chart = $state()     // chart reference
 
   const config = {
     type: 'bar',
@@ -201,10 +203,10 @@ new plot data to an existing chart:
       }
     });
   }
-<script>
+</script>
 
 <div>
-  <button on:click={addData}>Add data</button>
+  <button onclick={addData}>Add data</button>
   <ZingChart bind:this={chart} data={config} />
 </div>
 ```

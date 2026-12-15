@@ -33,7 +33,7 @@ jobs:
           rm package-lock.json
           npm install
       - name: Build library
-        run: npm run build
+        run: npm run build:cdn
       - name: Log build output
         run: |
           ls -alt lib/

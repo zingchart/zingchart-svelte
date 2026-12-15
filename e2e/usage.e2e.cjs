@@ -1,5 +1,5 @@
 // README: "Usage" - <ZingChart data={config} />
-const h = require('./helpers');
+const h = require('./helpers.cjs');
 
 describe('Usage', () => {
   let browser, page;

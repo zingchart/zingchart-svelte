@@ -1,5 +1,6 @@
 // Browser bundle used by the e2e tests: the real ZingChart Svelte component
 // plus the real zingchart library, exposed on window for Puppeteer to drive.
+import { createClassComponent } from 'svelte/legacy';
 import ZingChart from '../src/ZingChart.svelte';
 import zingchart from 'zingchart/es6';
 
@@ -32,7 +33,7 @@ window.ZingChartSvelte = {
       };
     }
 
-    instances[name] = new ZingChart({ target: host, props: { ...props, ...handlers } });
+    instances[name] = createClassComponent({ component: ZingChart, target: host, props: { ...props, ...handlers } });
     return host.firstElementChild.id;
   }
 };

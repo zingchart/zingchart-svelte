@@ -11,7 +11,7 @@ module.exports = async function globalSetup() {
 
   const bundle = await rollup({
     input: path.join(__dirname, 'entry.js'),
-    plugins: [svelte(), resolve()],
+    plugins: [svelte(), resolve({ browser: true, exportConditions: ['svelte'] })],
     onwarn(warning, warn) {
       // zingchart uses eval internally
       if (warning.code === 'EVAL' && /node_modules.zingchart/.test(warning.id)) return;

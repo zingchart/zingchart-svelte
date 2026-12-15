@@ -1,41 +1,46 @@
 {
   "name": "@zingsoft/zingchart-svelte",
   "description": "A Svelte component to incorporate ZingChart into a Svelte application",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Phil Mercurio <pmercurio@zingsoft.com> (https://zingsoft.com)",
   "svelte": "src/index.js",
-  "module": "lib/index.mjs",
-  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "svelte": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "type": "module",
   "files": [
-    "src",
-    "lib"
+    "src"
   ],
   "scripts": {
-    "build": "rollup -c",
-    "test": "jest src",
-    "test:e2e": "jest -c jest.e2e.config.js",
-    "release": "np --no-yarn"
+    "build:cdn": "rollup -c",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest src",
+    "test:e2e": "jest -c jest.e2e.config.cjs",
+    "release": "bash scripts/publish.sh"
   },
   "devDependencies": {
     "@babel/core": "^7.13.15",
     "@babel/preset-env": "^7.13.15",
-    "@rollup/plugin-node-resolve": "^11.2.1",
+    "@rollup/plugin-node-resolve": "^15.3.1",
     "@testing-library/jest-dom": "^5.11.10",
-    "@testing-library/svelte": "^3.0.3",
-    "babel-jest": "^27.4.5",
+    "@testing-library/svelte": "^5.4.2",
+    "babel-jest": "^30.5.2",
     "husky": "^6.0.0",
-    "jest": "^27.4.5",
-    "np": "^7.4.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "pixelmatch": "^5.3.0",
     "pngjs": "^7.0.0",
-    "puppeteer": "^22.15.0",
+    "puppeteer": "^24.43.1",
     "rollup": "^2.61.1",
-    "rollup-plugin-svelte": "^7.1.0",
-    "svelte": "^3.44.3",
-    "svelte-jester": "^2.1.5"
+    "rollup-plugin-svelte": "^7.2.3",
+    "svelte": "^5.61.1",
+    "svelte-jester": "^5.0.0"
   },
   "peerDependencies": {
-    "svelte": "^3.0.0"
+    "svelte": "^5.61.1"
   },
   "husky": {
     "hooks": {
@@ -50,7 +55,7 @@
     "svelte-copyright"
   ],
   "engines": {
-    "node": ">= 10"
+    "node": ">= 20"
   },
   "repository": {
     "type": "git",
@@ -66,5 +71,11 @@
   },
   "bugs": {
     "url": "https://github.com/zingchart/zingchart-svelte/issues"
+  },
+  "overrides": {
+    "minimatch": "^11.0.13",
+    "glob": "^15.0.5",
+    "zod": "^4.6.7",
+    "basic-ftp": "^6.2.6"
   }
 }

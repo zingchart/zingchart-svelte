@@ -1,6 +1,6 @@
 // Pixel comparison (pixelmatch) of real charts against stored reference images.
 // First run (or UPDATE_SNAPSHOTS=1) writes the references to e2e/references/.
-const h = require('./helpers');
+const h = require('./helpers.cjs');
 
 describe('Screenshots', () => {
   let browser, page;

@@ -1,5 +1,5 @@
 // README: "Methods" - chart.exec('addplot', {...}) via a reference to the component
-const h = require('./helpers');
+const h = require('./helpers.cjs');
 
 describe('Methods', () => {
   let browser, page;

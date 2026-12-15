@@ -1,5 +1,5 @@
 // README: "Properties" - data, id, series, width, height, theme, modules, output, passthrough
-const h = require('./helpers');
+const h = require('./helpers.cjs');
 
 describe('Properties', () => {
   let browser, page;

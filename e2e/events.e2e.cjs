@@ -1,5 +1,5 @@
 // README: "Events" - <ZingChart data={config} complete={chartDone} />
-const h = require('./helpers');
+const h = require('./helpers.cjs');
 
 describe('Events', () => {
   let browser, page;

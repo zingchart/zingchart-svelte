@@ -1,7 +1,8 @@
-import '@testing-library/jest-dom/extend-expect';
+import { jest } from '@jest/globals';
+import '@testing-library/jest-dom';
 import { render } from '@testing-library/svelte';
 import zingchart from 'zingchart/es6';
-import ZingChart from './ZingChart.spec.svelte';
+import ZingChart from '../ZingChart.svelte';
 
 const config = {
   type: 'bar',
@@ -11,8 +12,8 @@ const config = {
 }
 
 function renderZingChart(props = {}) {
-  const { container } = render(ZingChart, { ...props, });
-  return container.firstChild.firstChild;
+  const { container } = render(ZingChart, { props });
+  return container.firstChild;
 }
 
 describe('<ZingChart />', () => {
