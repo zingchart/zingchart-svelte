@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const puppeteer = require('puppeteer');
 const { PNG } = require('pngjs');
 const pixelmatch = require('pixelmatch');
 
@@ -21,6 +20,8 @@ const lineConfig = () => ({
 });
 
 async function launch() {
+  // puppeteer >= 25 is ESM-only, so load it with dynamic import
+  const { default: puppeteer } = await import('puppeteer');
   const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--font-render-hinting=none'] });
   return browser;
 }

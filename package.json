@@ -18,7 +18,7 @@
   "scripts": {
     "build:cdn": "rollup -c",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest src",
-    "test:e2e": "jest -c jest.e2e.config.cjs",
+    "test:e2e": "NODE_OPTIONS=--experimental-vm-modules jest -c jest.e2e.config.cjs",
     "release": "bash scripts/publish.sh"
   },
   "devDependencies": {
@@ -33,7 +33,7 @@
     "jest-environment-jsdom": "^30.5.2",
     "pixelmatch": "^5.3.0",
     "pngjs": "^7.0.0",
-    "puppeteer": "^24.43.1",
+    "puppeteer": "^26.2.0",
     "rollup": "^2.61.1",
     "rollup-plugin-svelte": "^7.2.3",
     "svelte": "^5.61.1",
