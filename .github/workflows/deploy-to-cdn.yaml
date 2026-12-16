@@ -2,11 +2,14 @@
 # in the url path for badges
 name: Deploy Dev CDN
 
-# Run on a dev branch
-on: 
-  push:
-    branches:
-    - main
+# TEMPORARILY DISABLED: there is no svelte CDN to push to yet.
+# Re-enable by restoring the push trigger:
+#   push:
+#     branches:
+#     - main
+# Manual-only for now.
+on:
+  workflow_dispatch:
 
 jobs:
   Build:
@@ -33,7 +36,7 @@ jobs:
       - name: Log build output
         run: ls -alt lib/
       - name: Archive Artifact (Build)
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: build
           path: lib/
@@ -54,7 +57,7 @@ jobs:
           ref: refs/heads/main
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
       - name: Download Build Artifacts
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: build
       - name: Move Build to Svelte Folder
