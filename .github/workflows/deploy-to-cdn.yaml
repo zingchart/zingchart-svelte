@@ -18,9 +18,9 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v1
+        uses: actions/checkout@v5
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node-version }}
       # npm ci REQUIRES a package-lock.json file
@@ -33,7 +33,7 @@ jobs:
       - name: Log build output
         run: ls -alt lib/
       - name: Archive Artifact (Build)
-        uses: actions/upload-artifact@v1
+        uses: actions/upload-artifact@v5
         with:
           name: build
           path: lib/
@@ -48,13 +48,13 @@ jobs:
 
     steps:
       - name: Checkout CDN Repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v5
         with:
           repository: zingsoftinc/zingchart-cdn
           ref: refs/heads/main
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
       - name: Download Build Artifacts
-        uses: actions/download-artifact@v1
+        uses: actions/download-artifact@v5
         with:
           name: build
       - name: Move Build to Svelte Folder
